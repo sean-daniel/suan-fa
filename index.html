@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>算法推导思维导图 · V4 修正版</title>
+<title>算法推导思维导图 · V4 无标签版</title>
 <style>
 :root{
   --bg:#f4f6f9; --card:#fff; --ink:#1c2430; --muted:#5b6675; --line:#d9e0e8;
@@ -279,16 +279,14 @@ table.grid td .iss{color:var(--muted);font-size:11.5px;margin-top:3px;line-heigh
     <div class="brand-mark">V4</div>
     <div>
       <div class="brand-title">算法推导思维导图</div>
-      <div class="brand-sub">规格书算法 V3.0 → V4 修正版</div>
+      <div class="brand-sub">规格书算法 V4 · 无标签版</div>
     </div>
   </div>
   <div class="header-main">
-    <h1>矿浆管道专家系统 · 算法 V4 修正导图</h1>
-    <p id="headerNote">逐算法对照订货规格书与 V4 修正规范校核：公式、单位、口径、边界与验收指标</p>
+    <h1>矿浆管道专家系统 · 算法 V4 导图（无标签版）</h1>
+    <p id="headerNote">V4 正确公式与变量依赖 · 不显示校核状态标签</p>
   </div>
   <div class="header-actions">
-    <button class="hbtn" id="btnOverview" type="button">校核总览</button>
-    <button class="hbtn" id="btnCross" type="button">跨算法问题 <strong id="crossCount">0</strong></button>
     <button class="hbtn" id="btnInfo" type="button">怎么读</button>
     <button class="hbtn" id="btnSidebar" type="button">算法列表</button>
   </div>
@@ -304,7 +302,6 @@ table.grid td .iss{color:var(--muted);font-size:11.5px;margin-top:3px;line-heigh
       <div class="search">
         <input id="algoSearch" type="search" placeholder="搜编号、名称、输出量（如 9.3.2-10、摩阻、Vc）">
       </div>
-      <div class="side-filters" id="sideFilters"></div>
     </div>
     <div class="algo-list" id="algoList"></div>
   </aside>
@@ -320,7 +317,6 @@ table.grid td .iss{color:var(--muted);font-size:11.5px;margin-top:3px;line-heigh
     </div>
     <nav class="tabs" id="tabs">
       <button class="tab on" type="button" data-view="graph">V4 思维导图</button>
-      <button class="tab" type="button" data-view="review">V3/V4 校核对照</button>
       <button class="tab" type="button" data-view="verify">数值验算</button>
       <button class="tab" type="button" data-view="req">需求与风险</button>
     </nav>
@@ -331,17 +327,9 @@ table.grid td .iss{color:var(--muted);font-size:11.5px;margin-top:3px;line-heigh
           <svg id="edgeLayer"></svg>
           <div id="nodeLayer"></div>
         </div>
-        <div class="canvas-hint">拖动画布 · 滚轮缩放 · 点公式收起字母 · 点字母展开定义式 · 点 ⤢ 看大公式与 V3 原式</div>
+        <div class="canvas-hint">拖动画布 · 滚轮缩放 · 点公式收起字母 · 点字母展开定义式 · 点 ⤢ 看大公式</div>
         <div class="view-badge" id="viewBadge">总览视图 · 滚轮放大</div>
         <div class="legend">
-          <h4>V4 公式状态</h4>
-          <div class="lg">
-            <span><i class="sw" style="background:#15803d"></i>正确</span>
-            <span><i class="sw" style="background:#1d4ed8"></i>已修正</span>
-            <span><i class="sw" style="background:#b91c1c"></i>V3 错误</span>
-            <span><i class="sw" style="background:#0f766e"></i>V4 新增</span>
-            <span><i class="sw" style="background:#64748b"></i>停用</span>
-          </div>
           <h4 style="margin-top:8px">变量来源</h4>
           <div class="lg">
             <span><i class="sw" style="background:#1f4e79"></i>中间量</span>
@@ -366,7 +354,6 @@ table.grid td .iss{color:var(--muted);font-size:11.5px;margin-top:3px;line-heigh
       </div>
     </section>
 
-    <section class="view" id="view-review"><div class="panel" id="reviewPanel"></div></section>
     <section class="view" id="view-verify"><div class="panel" id="verifyPanel"></div></section>
     <section class="view" id="view-req"><div class="panel" id="reqPanel"></div></section>
   </main>
@@ -377,13 +364,8 @@ table.grid td .iss{color:var(--muted);font-size:11.5px;margin-top:3px;line-heigh
     <h3><span class="code" id="modalCode"></span><span id="modalTitle"></span><button class="close" id="modalClose" type="button">×</button></h3>
     <div id="modalBadges" style="margin-top:8px"></div>
     <div class="modal-math" id="modalMath"></div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:4px">V4 修正说明</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:4px">说明</div>
     <div id="modalNote" style="font-size:12.5px;line-height:1.65;background:#f8fafc;border:1px solid #eef2f6;border-radius:8px;padding:9px 11px"></div>
-    <div id="modalV3Wrap" style="margin-top:12px">
-      <div style="font-size:12px;color:#9a3412;margin-bottom:4px">V3 原式（对照）</div>
-      <div class="modal-math" id="modalV3Math" style="background:#fff7ed;border-color:#fed7aa"></div>
-      <div id="modalV3Note" style="font-size:12px;color:#9a3412;line-height:1.6"></div>
-    </div>
     <div style="font-size:12px;color:var(--muted);margin:12px 0 4px">V4 LaTeX</div>
     <textarea id="modalTex" readonly></textarea>
     <div class="modal-actions">
@@ -416,21 +398,13 @@ const CAT_LABEL = {intermediate:'中间量',measured:'实时测点',fixed:'固�
   geometry:'几何/设计',state:'状态量',output:'算法输出',undefined:'基础量·未给式',base:'基础量',cycle:'循环引用'};
 const MAX_NODES = 430;
 
-const VERDICT = {
-  correct:{label:'原式正确',cls:'ok'}, revised:{label:'已修正',cls:'rev'}, wrong:{label:'原式错误',cls:'bad'},
-  missing:{label:'需求未覆盖',cls:'miss'}, pending:{label:'待标定',cls:'pend'}
-};
-const V4ST = {fixed:{label:'V4 已修好',cls:'ok'}, partial:{label:'V4 部分修正',cls:'pend'}, wrong:{label:'V4 口径有误',cls:'bad'}, na:{label:'—',cls:'dis'}};
-const FST = {correct:{label:'原式正确',cls:'ok'}, revised:{label:'V4 已修正',cls:'rev'}, wrong:{label:'V3 错误',cls:'bad'},
-  disabled:{label:'V4 停用',cls:'dis'}, new:{label:'V4 新增',cls:'new'}};
-const SEV = {high:{label:'高',cls:'sev-high'}, medium:{label:'中',cls:'sev-medium'}, low:{label:'低',cls:'sev-low'}};
 
 const $ = id => document.getElementById(id);
 const wrap = $('canvasWrap'), canvas = $('canvas'), nodeLayer = $('nodeLayer'), edgeLayer = $('edgeLayer');
 let currentCode = '', currentAlgo = null, tree = null, visible = [], nodeById = new Map(), uid = 0;
 let scale = 1, panX = 0, panY = 0, mathReady = false, drag = null, toastTimer = 0, panAnim = 0;
 const svgCache = new Map();
-let activeFilter = 'all', activeView = 'graph';
+let activeView = 'graph';
 
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function tag(cls,label){return `<span class="tag ${cls}">${escapeHtml(label)}</span>`;}
@@ -538,33 +512,23 @@ function createNodeEl(node){
   if(node.type==='algo'){
     el.classList.add('algo');
     const outs=(node.outputs||[]).map(x=>`<span>${escapeHtml(x)}</span>`).join('');
-    const rv=node.review||{};
-    const v=VERDICT[rv.verdict]||{label:rv.verdict,cls:'dis'};
-    const s=SEV[rv.severity]||{label:'',cls:'dis'};
     el.innerHTML=`<div class="node-inner">
       <div class="kicker">算法根 · ${escapeHtml(node.code)}</div>
       <div class="algo-name">${escapeHtml(node.title)}</div>
       <div class="algo-sub">${node.formulas.length} 条 V4 公式 · 点击收起/展开</div>
       <div class="algo-out">${outs||'<span>输出</span>'}</div>
-      <div style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap">
-        <span class="tag ${v.cls}" style="background:rgba(255,255,255,.9)">${escapeHtml(v.label)}</span>
-        <span class="tag ${s.cls}">严重度 ${escapeHtml(s.label)}</span>
-      </div>
     </div>`;
-    el.title=`${node.code} ${node.title}\n${rv.issue||''}`;
+    el.title=`${node.code} ${node.title}`;
     return el;
   }
   if(node.type==='formula'){
     el.classList.add('formula'); if(node.isDef) el.classList.add('def');
     const tg = node.isDef?'定义式':'V4 公式';
-    const st = FST[node.status]||{label:node.status,cls:'dis'};
-    const v3 = node.v3tex ? `<div class="v3box"><span class="lbl">V3 原式（${escapeHtml(node.v3label||node.label)}）</span><div class="math">${mathSVG(node.v3tex,true)}</div>${node.v3note?`<div style="margin-top:4px">${escapeHtml(node.v3note)}</div>`:''}</div>` : '';
     el.innerHTML=`<div class="node-inner">
       <div class="f-head">
         <span class="tag">${tg}</span>
         <span class="f-label">${escapeHtml(node.label||'')}</span>
-        ${tag(st.cls,st.label)}
-        <button class="formula-zoom" type="button" data-action="zoom" title="放大公式 / 看 V3 对照">⤢</button>
+        <button class="formula-zoom" type="button" data-action="zoom" title="放大公式">⤢</button>
       </div>
       <div class="math">${mathSVG(node.tex,true)}</div>
       ${node.unit?`<div style="margin-top:5px;font-size:11px;color:var(--muted)">输出单位：<b style="color:var(--accent);font-family:var(--mono)">${escapeHtml(node.unit)}</b></div>`:''}
@@ -573,7 +537,6 @@ function createNodeEl(node){
         <span>${node.isDef?'虚线来自上一级字母':'点击公式收起字母'}</span>
       </div>
       ${node.note?`<div class="f-note">${escapeHtml(node.note)}</div>`:''}
-      ${v3}
     </div>`;
     el.title=`${node.code} ${node.label||''}`;
     return el;
@@ -615,18 +578,27 @@ function render(opts={}){
   if(opts.fit) fitView(opts.readable?0.62:0.05, opts.readable?'start':'center'); else applyTransform();
 }
 function layoutVisible(){
-  const PAD_X=34, PAD_Y=30, COL_W=520, V_GAP=20;
-  let cursor=PAD_Y;
-  (function place(node,depth){
-    node.depth=depth;
-    if(!node._vis||!node._vis.length){ node.y=cursor; cursor+=node.h+V_GAP; }
-    else{
-      for(const c of node._vis) place(c,depth+1);
-      const first=node._vis[0], last=node._vis[node._vis.length-1];
-      node.y=(first.y+first.h/2+last.y+last.h/2)/2-node.h/2;
+  const PAD_X=34, PAD_Y=30, COL_W=520, V_GAP=18;
+  // 自底向上量出每个节点的“占位块”高度：块内只放自己的子树，
+  // 兄弟块依次向下堆叠，因此任何层级展开都不会相互压住。
+  (function measure(node){
+    if(!node._vis||!node._vis.length){ node._blockH=node.h; return; }
+    let sum=0;
+    for(const c of node._vis){ measure(c); sum+=c._blockH; }
+    sum+=V_GAP*(node._vis.length-1);
+    node._blockH=Math.max(node.h,sum);
+  })(tree);
+  (function place(node,depth,top){
+    node.depth=depth; node.x=PAD_X+depth*COL_W;
+    node.y=top+(node._blockH-node.h)/2;
+    if(node._vis&&node._vis.length){
+      let sum=0;
+      for(const c of node._vis) sum+=c._blockH;
+      sum+=V_GAP*(node._vis.length-1);
+      let cur=top+(node._blockH-sum)/2;
+      for(const c of node._vis){ place(c,depth+1,cur); cur+=c._blockH+V_GAP; }
     }
-    node.x=PAD_X+depth*COL_W;
-  })(tree,0);
+  })(tree,0,PAD_Y);
   const maxX=Math.max(...visible.map(n=>n.x+n.w),0)+PAD_X;
   const maxY=Math.max(...visible.map(n=>n.y+n.h),0)+PAD_Y;
   canvas.style.width=maxX+'px'; canvas.style.height=maxY+'px';
@@ -724,18 +696,11 @@ function treeStats(){
 function updateStats(){
   if(!tree) return;
   const s=treeStats();
-  const rv=currentAlgo.review||{};
-  const v=VERDICT[rv.verdict]||{label:'',cls:'dis'};
-  const v4=V4ST[rv.v4_status]||{label:'',cls:'dis'};
-  const sv=SEV[rv.severity]||{label:'',cls:'dis'};
   const chips=[
     `<span class="meta-chip">输出 <b>${escapeHtml((currentAlgo.outputs||[]).join(' / ')||'—')}</b></span>`,
     `<span class="meta-chip"><b>${currentAlgo.formulas.length}</b> 条 V4 公式</span>`,
     `<span class="meta-chip">最大深度 <b>${s.maxDepth}</b></span>`,
     `<span class="meta-chip">基础量 <b>${s.base}</b></span>`,
-    `<span class="meta-chip ${v.cls==='bad'?'bad':(v.cls==='ok'?'ok':'warn')}">V3 判定 <b>${escapeHtml(v.label)}</b></span>`,
-    `<span class="meta-chip ${v4.cls==='bad'?'bad':(v4.cls==='ok'?'ok':'warn')}">V4 口径 <b>${escapeHtml(v4.label)}</b></span>`,
-    `<span class="meta-chip ${rv.severity==='high'?'bad':(rv.severity==='medium'?'warn':'')}">严重度 <b>${escapeHtml(sv.label)}</b></span>`
   ];
   if(s.undefinedCount) chips.push(`<span class="meta-chip warn">未给式 <b>${s.undefinedCount}</b></span>`);
   if(s.cycles) chips.push(`<span class="meta-chip warn">循环截断 <b>${s.cycles}</b></span>`);
@@ -744,11 +709,7 @@ function updateStats(){
 function updateHeader(){
   $('crumbCode').textContent=currentCode;
   $('crumbTitle').textContent=currentAlgo.title;
-  const rv=currentAlgo.review||{};
-  const v=VERDICT[rv.verdict]||{label:'',cls:'dis'};
-  const v4=V4ST[rv.v4_status]||{label:'',cls:'dis'};
-  const sv=SEV[rv.severity]||{label:'',cls:'dis'};
-  $('crumbTags').innerHTML = tag(v.cls,v.label)+tag(v4.cls,v4.label)+tag(sv.cls,'严重度 '+sv.label);
+  $('crumbTags').innerHTML='';
 }
 
 // ---------- Sidebar ----------
@@ -761,21 +722,15 @@ function buildSidebar(){
   for(const m of modules){
     const items=byModule.get(m.id)||[]; if(!items.length) continue;
     const open=m.id==='9.3'?' open':'';
-    const bad=items.filter(a=>a.review.verdict==='wrong').length;
-    const miss=items.filter(a=>a.review.verdict==='missing').length;
     html+=`<details class="algo-group" data-module="${escapeHtml(m.id)}"${open}>
       <summary><span class="chev">▶</span><span>${escapeHtml(m.name)}</span>
-        <span class="g-badges">${bad?tag('bad','错 '+bad):''}${miss?tag('miss','缺 '+miss):''}</span>
         <span class="g-count">${items.length}</span></summary>`;
     for(const a of items){
       const search=`${a.code} ${a.title} ${(a.outputs||[]).join(' ')}`.toLowerCase();
-      const v=VERDICT[a.review.verdict]||{label:'',cls:'dis'};
-      const sv=SEV[a.review.severity]||{label:'',cls:'dis'};
-      html+=`<button class="algo-item" type="button" data-code="${escapeHtml(a.code)}" data-search="${escapeHtml(search)}" data-verdict="${a.review.verdict}" data-sev="${a.review.severity}">
+      html+=`<button class="algo-item" type="button" data-code="${escapeHtml(a.code)}" data-search="${escapeHtml(search)}">
         <span class="item-code">${escapeHtml(a.code)}</span>
         <span class="item-title">
           <span class="item-name">${escapeHtml(a.title)}</span>
-          <span class="item-tags">${tag(v.cls,v.label)}${tag(sv.cls,'严 '+sv.label)}</span>
         </span>
       </button>`;
     }
@@ -788,17 +743,6 @@ function buildSidebar(){
     loadAlgo(item.dataset.code);
     if(window.innerWidth<=980) closeSidebar();
   });
-  // filters
-  const counts={all:ALGOS.length,wrong:0,missing:0,revised:0,pending:0,correct:0,high:0};
-  for(const a of ALGOS){ counts[a.review.verdict]=(counts[a.review.verdict]||0)+1; if(a.review.severity==='high') counts.high++; }
-  const defs=[['all','全部'],['high','高严重度'],['wrong','原式错误'],['missing','需求未覆盖'],['revised','已修正'],['pending','待标定'],['correct','原式正确']];
-  $('sideFilters').innerHTML=defs.map(([k,l])=>`<button class="chip${k==='all'?' on':''}" type="button" data-filter="${k}">${l} ${counts[k]||0}</button>`).join('');
-  $('sideFilters').addEventListener('click',e=>{
-    const b=e.target.closest('.chip'); if(!b) return;
-    activeFilter=b.dataset.filter;
-    document.querySelectorAll('#sideFilters .chip').forEach(c=>c.classList.toggle('on',c===b));
-    filterSidebar($('algoSearch').value);
-  });
 }
 function closeSidebar(){ $('sidebar').classList.remove('show'); $('sidebarBackdrop').classList.remove('show'); }
 function updateActive(){
@@ -809,7 +753,7 @@ function updateActive(){
 function filterSidebar(q){
   const query=(q||'').trim().toLowerCase();
   document.querySelectorAll('.algo-item').forEach(el=>{
-    const hit=(!query||el.dataset.search.includes(query)) && (activeFilter==='all' || (activeFilter==='high'?el.dataset.sev==='high':el.dataset.verdict===activeFilter));
+    const hit=!query||el.dataset.search.includes(query);
     el.style.display=hit?'':'none';
   });
   document.querySelectorAll('.algo-group').forEach(g=>{
@@ -913,20 +857,12 @@ function showDetail(node){
 function hideDetail(){ $('detailCard').classList.remove('show'); }
 function openFormulaModal(node){
   const f=node.formula||{};
-  const st=FST[node.status]||{label:node.status,cls:'dis'};
   $('modalTitle').textContent=node.label||'公式';
   $('modalCode').textContent=`${node.code}${node.isDef?' · 定义式':''}`;
-  $('modalBadges').innerHTML=tag(st.cls,st.label)+(node.unit?`<span class="tag dis">单位 ${escapeHtml(node.unit)}</span>`:'');
+  $('modalBadges').innerHTML=(node.unit?`<span class="tag dis">单位 ${escapeHtml(node.unit)}</span>`:'');
   $('modalMath').innerHTML=mathSVG(node.tex,true);
   $('modalNote').textContent=node.note||'—';
   $('modalTex').value=node.tex||'';
-  if(node.v3tex){
-    $('modalV3Wrap').style.display='';
-    $('modalV3Math').innerHTML=mathSVG(node.v3tex,true);
-    $('modalV3Note').textContent=node.v3note||'';
-  }else{
-    $('modalV3Wrap').style.display='none';
-  }
   $('formulaModal').classList.add('show');
   sizeFormulaSvgs($('formulaModal'),3.2,300);
 }
@@ -948,70 +884,13 @@ function kv(rows){
 }
 function renderPanels(){
   const a=currentAlgo, rv=a.review||{};
-  const v=VERDICT[rv.verdict]||{label:'',cls:'dis'};
-  const v4=V4ST[rv.v4_status]||{label:'',cls:'dis'};
-  const sv=SEV[rv.severity]||{label:'',cls:'dis'};
 
-  // review
-  const v3rows=a.formulas.filter(f=>f.v3tex).map(f=>{
-    const st=FST[f.status]||{label:f.status,cls:'dis'};
-    return `<tr>
-      <td class="code">${escapeHtml(a.code)}<div style="color:var(--muted);font-size:10.5px">${escapeHtml(f.key)}</div></td>
-      <td><div class="nm">${escapeHtml(f.v3label||f.label)}</div>
-        <div class="math" style="margin:6px 0">${mathSVG(f.v3tex,true)}</div>
-        ${f.v3note?`<div class="iss">${escapeHtml(f.v3note)}</div>`:''}</td>
-      <td><div class="nm">${escapeHtml(f.label)}</div>
-        <div class="math" style="margin:6px 0">${mathSVG(f.tex,true)}</div>
-        ${f.unit?`<div class="iss">单位：<b style="font-family:var(--mono)">${escapeHtml(f.unit)}</b></div>`:''}</td>
-      <td>${tag(st.cls,st.label)}</td>
-      <td><div class="iss" style="color:var(--ink)">${escapeHtml(f.note||'')}</div></td>
-    </tr>`;
-  }).join('');
-  const nov3=a.formulas.filter(f=>!f.v3tex).map(f=>{
-    const st=FST[f.status]||{label:f.status,cls:'dis'};
-    return `<tr>
-      <td class="code">${escapeHtml(a.code)}<div style="color:var(--muted);font-size:10.5px">${escapeHtml(f.key)}</div></td>
-      <td colspan="2"><div class="nm">${escapeHtml(f.label)}（V4 新增，V3 无对应式）</div>
-        <div class="math" style="margin:6px 0">${mathSVG(f.tex,true)}</div>
-        ${f.unit?`<div class="iss">单位：<b style="font-family:var(--mono)">${escapeHtml(f.unit)}</b></div>`:''}</td>
-      <td>${tag(st.cls,st.label)}</td>
-      <td><div class="iss" style="color:var(--ink)">${escapeHtml(f.note||'')}</div></td>
-    </tr>`;
-  }).join('');
-
-  $('reviewPanel').innerHTML=`
-    <h3>${escapeHtml(a.code)} ${escapeHtml(a.title)} · V3 / V4 校核对照</h3>
-    <p class="sub">V3 原式取自《规格书算法_v3_第二页_思维导图.html》，V4 口径取自 docs/01-算法修正规范V4.md，并逐条对照订货规格书原文与实算数值。</p>
-    <div class="cards" style="margin-bottom:14px">
-      <div class="card ${rv.severity}">
-        <h4>校核结论 ${tag(v.cls,v.label)}${tag(v4.cls,v4.label)}${tag(sv.cls,'严重度 '+sv.label)}</h4>
-        ${kv([
-          ['V3 问题', escapeHtml(rv.issue||'—')],
-          ['V4 评估', escapeHtml(rv.v4_note||'—')],
-        ])}
-      </div>
-      <div class="card ${rv.severity}">
-        <h4>需求与风险</h4>
-        ${kv([
-          ['对应条款', escapeHtml(rv.requirement||'—')],
-          ['落地风险', escapeHtml(rv.risk||'—')],
-          ['V3 声明输出', escapeHtml((a.outputs||[]).join(' / ')||'—')],
-          ['V3 来源标注', escapeHtml(a.source||'—')],
-          ['V3 自评', escapeHtml(a.validation||'—')],
-        ])}
-      </div>
-    </div>
-    <h3 style="font-size:14px">公式逐条对照</h3>
-    <table class="grid">
-      <thead><tr><th style="width:86px">编号/键</th><th style="width:28%">V3 原式</th><th style="width:30%">V4 修正式</th><th style="width:92px">状态</th><th>V4 说明</th></tr></thead>
-      <tbody>${v3rows}${nov3||''}</tbody>
-    </table>`;
 
   // verify
   $('verifyPanel').innerHTML=`
     <h3>${escapeHtml(a.code)} ${escapeHtml(a.title)} · 数值验算</h3>
     <p class="sub">以下数值均为实算结果（含 V4 文档给出的检查算例复核，以及本次补充的边界算例）。</p>
-    <div class="card ${rv.severity}">
+    <div class="card">
       <h4>验算记录</h4>
       <div class="num">${escapeHtml(rv.check||'—')}</div>
     </div>`;
@@ -1019,90 +898,28 @@ function renderPanels(){
   // req
   $('reqPanel').innerHTML=`
     <h3>${escapeHtml(a.code)} ${escapeHtml(a.title)} · 需求与风险</h3>
-    <p class="sub">对应订货规格书条款、V4 修正口径与落地风险。</p>
+    <p class="sub">对应订货规格书条款与落地风险。</p>
     <div class="cards">
-      <div class="card ${rv.severity}">
+      <div class="card">
         <h4>规格书条款</h4>
         <div style="font-size:12.5px;line-height:1.7">${escapeHtml(rv.requirement||'—')}</div>
       </div>
-      <div class="card ${rv.severity}">
+      <div class="card">
         <h4>落地风险 / 待确认</h4>
         <div style="font-size:12.5px;line-height:1.7">${escapeHtml(rv.risk||'—')}</div>
       </div>
       <div class="card">
-        <h4>V3 原文说明</h4>
+        <h4>说明</h4>
         <div style="font-size:12.5px;line-height:1.7">${escapeHtml(a.explanation||'—')}</div>
       </div>
       <div class="card">
-        <h4>V3 用途与自评</h4>
-        <div style="font-size:12.5px;line-height:1.7">${escapeHtml(a.usage||'—')}<br><span style="color:var(--muted)">${escapeHtml(a.validation||'')}</span></div>
+        <h4>用途与备注</h4>
+        <div style="font-size:12.5px;line-height:1.7">${escapeHtml(a.usage||'—')}</div>
       </div>
     </div>`;
-  sizeFormulaSvgs($('reviewPanel'),2.4,180);
 }
 
 // ---------- Overview / cross ----------
-function showOverview(){
-  const counts={correct:0,revised:0,wrong:0,missing:0,pending:0};
-  const sev={high:0,medium:0,low:0};
-  const v4c={fixed:0,partial:0,wrong:0};
-  for(const a of ALGOS){ counts[a.review.verdict]++; sev[a.review.severity]++; v4c[a.review.v4_status]=(v4c[a.review.v4_status]||0)+1; }
-  const rows=ALGOS.map(a=>{
-    const rv=a.review, v=VERDICT[rv.verdict]||{label:'',cls:'dis'}, v4=V4ST[rv.v4_status]||{label:'',cls:'dis'}, sv=SEV[rv.severity]||{label:'',cls:'dis'};
-    return `<tr data-code="${escapeHtml(a.code)}" style="cursor:pointer">
-      <td class="code">${escapeHtml(a.code)}</td>
-      <td><div class="nm">${escapeHtml(a.title)}</div><div class="iss">${escapeHtml(rv.issue||'')}</div></td>
-      <td>${tag(v.cls,v.label)}</td>
-      <td>${tag(v4.cls,v4.label)}</td>
-      <td>${tag(sv.cls,sv.label)}</td>
-    </tr>`;
-  }).join('');
-  $('reviewPanel').innerHTML=`
-    <h3>校核总览 · 75 个算法</h3>
-    <p class="sub">逐算法对照订货规格书（48 页 PDF 原文）、docs/01-算法修正规范V4.md 与实算数值。点击任一行打开该算法的导图。</p>
-    <div class="stat-row">
-      <div class="stat ok"><div class="v">${counts.correct}</div><div class="l">V3 原式正确</div></div>
-      <div class="stat"><div class="v">${counts.revised}</div><div class="l">V3 有问题 · V4 已修正</div></div>
-      <div class="stat bad"><div class="v">${counts.wrong}</div><div class="l">V3 原式错误</div></div>
-      <div class="stat miss"><div class="v">${counts.missing}</div><div class="l">需求未覆盖</div></div>
-      <div class="stat warn"><div class="v">${counts.pending}</div><div class="l">待标定 / 待确认</div></div>
-      <div class="stat bad"><div class="v">${sev.high}</div><div class="l">高严重度</div></div>
-      <div class="stat warn"><div class="v">${v4c.partial}</div><div class="l">V4 仅部分修正</div></div>
-      <div class="stat bad"><div class="v">${v4c.wrong}</div><div class="l">V4 口径本身有误</div></div>
-    </div>
-    <div class="toolbar"><input type="search" id="ovSearch" placeholder="筛编号 / 名称 / 问题"></div>
-    <table class="grid" id="ovTable">
-      <thead><tr><th style="width:86px">编号</th><th>算法与 V3 问题</th><th style="width:110px">V3 判定</th><th style="width:118px">V4 口径</th><th style="width:76px">严重度</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>`;
-  $('ovTable').addEventListener('click',e=>{
-    const tr=e.target.closest('tr[data-code]'); if(!tr) return;
-    switchView('graph'); loadAlgo(tr.dataset.code);
-  });
-  $('ovSearch').addEventListener('input',e=>{
-    const q=e.target.value.trim().toLowerCase();
-    document.querySelectorAll('#ovTable tbody tr').forEach(tr=>{
-      tr.style.display=(!q||tr.textContent.toLowerCase().includes(q))?'':'none';
-    });
-  });
-  switchView('review');
-}
-function showCross(){
-  const cards=DATA.cross.map(c=>{
-    const sv=SEV[c.severity]||{label:'',cls:'dis'};
-    return `<div class="xcard">
-      <h4>${escapeHtml(c.id)} · ${escapeHtml(c.title)} ${tag(sv.cls,'严重度 '+sv.label)}</h4>
-      <div class="body">${escapeHtml(c.detail)}</div>
-      <div class="affects">影响算法：${c.affects.split('、').map(x=>`<code>${escapeHtml(x)}</code>`).join('')}</div>
-      <div class="chk">${escapeHtml(c.check)}</div>
-    </div>`;
-  }).join('');
-  $('verifyPanel').innerHTML=`
-    <h3>跨算法问题 · ${DATA.cross.length} 项</h3>
-    <p class="sub">这些不是单个算法的问题，而是影响多个算法的结构性结论（基准混用、依赖链断裂、验收指标冲突、来源缺失等）。</p>
-    ${cards}`;
-  switchView('verify');
-}
 
 // ---------- Views ----------
 function switchView(name){
@@ -1110,7 +927,7 @@ function switchView(name){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.view===name));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+name));
   if(name==='graph') requestAnimationFrame(()=>fitView(0.05));
-  if(name==='review'||name==='verify'||name==='req') sizeFormulaSvgs(document.querySelector('.view.on .panel'),2.4,180);
+  if(name==='verify'||name==='req') sizeFormulaSvgs(document.querySelector('.view.on .panel'),2.4,180);
 }
 
 // ---------- Events ----------
@@ -1121,9 +938,6 @@ function bindUI(){
   $('zoomIn').addEventListener('click',()=>zoomAt(1.2,wrap.getBoundingClientRect().left+wrap.clientWidth/2,wrap.getBoundingClientRect().top+wrap.clientHeight/2));
   $('zoomOut').addEventListener('click',()=>zoomAt(1/1.2,wrap.getBoundingClientRect().left+wrap.clientWidth/2,wrap.getBoundingClientRect().top+wrap.clientHeight/2));
   $('btnInfo').addEventListener('click',openDrawer);
-  $('btnOverview').addEventListener('click',showOverview);
-  $('btnCross').addEventListener('click',showCross);
-  $('crossCount').textContent=DATA.cross.length;
   $('drawerClose').addEventListener('click',closeDrawer);
   $('backdrop').addEventListener('click',closeDrawer);
   $('detailClose').addEventListener('click',hideDetail);
@@ -1174,45 +988,20 @@ function bindUI(){
 
 function fillDrawer(){
   $('drawerBody').innerHTML=`
-    <p>这张图在 V3 导图基础上做了两件事：<strong>逐算法校核</strong>（对照订货规格书原文与 V4 修正规范），<strong>逐公式替换</strong>（V3 原式保留在公式卡下方做对照）。</p>
-    <h4>公式卡上的状态标签</h4>
+    <p>这是 V4 的<strong>无标签版</strong>：只保留 V4 口径下正确的公式与变量依赖，不显示校核状态标签，也不放 V3 原式对照，适合直接给业务方或现场看。</p>
+    <h4>怎么读</h4>
     <ul>
-      <li>${tag('ok','原式正确')}：V3 公式正确，V4 只补了单位/边界/校验。</li>
-      <li>${tag('rev','V4 已修正')}：V3 公式有问题，V4 给出了正确口径。</li>
-      <li>${tag('bad','V3 错误')}：V3 公式本身错误（符号、量纲、基准或物理不自洽），V4 修正或本次补充修正。</li>
-      <li>${tag('new','V4 新增')}：规格书要求但 V3 完全没有的公式。</li>
-      <li>${tag('dis','V4 停用')}：来源不明或未标定的路径（GFw/GFs、50983.991、软件路径 X/Y、泵多项式 x/y/u/K1 等）。</li>
-    </ul>
-    <h4>算法级判定</h4>
-    <ul>
-      <li>${tag('ok','原式正确')}：V3 公式满足需求，V4 无实质修正。</li>
-      <li>${tag('rev','已修正')}：V3 有问题，V4 修正正确。</li>
-      <li>${tag('bad','原式错误')}：V3 公式错误（含 V4 未修好或修错的情况）。</li>
-      <li>${tag('miss','需求未覆盖')}：规格书要求但 V3/V4 都没给。</li>
-      <li>${tag('pend','待标定')}：公式正确但依赖待标定/待现场数据才能定。</li>
-    </ul>
-    <div class="callout bad"><strong>本次校核发现 V4 文档自身有 3 处数值/公式错误：</strong><br>
-      ① 9.3.2-5 检查算例：ρs=2700、ρw=1000、Cw=0.62 时 ρk=1640.34 kg/m³，不是 1586.83（差 +3.37%）；<br>
-      ② 9.3.2-5 的 Cv 公式分子写成 Cw/ρw（水密度），代入得 Cv=1.017>1，物理不可能，正确应为 Cw/ρs；<br>
-      ③ 9.3.2-22 检查算例：Pabs=0.065 MPa、p_atm=0.063 MPa 时表压为 +0.002 MPa（正表压），V4 写“为负表压”。<br>
-      这三处在图中已标注 <strong>V4 口径有误</strong> 或在公式卡说明中给出更正。</div>
-    <h4>跨算法问题</h4>
-    <p>顶部「跨算法问题」按钮列出 ${DATA.cross.length} 项结构性结论，例如：V3 的 9.3.2-10 标准路径实为清水水头坡降，却被 9.3.2-11 累加进 ρk 基准的 H（偏差 ρk/ρw）；V4 停用软件路径后仍有 6 处下游依赖未改指向；泄漏定位 ±100 m 与压力采样 1~5 s 冲突等。</p>
-    <h4>操作</h4>
-    <ul>
-      <li>点击字母：展开/收起它的定义式；无定义式的字母为“基础量”。</li>
-      <li>点击公式右上角 ⤢：放大查看 V4 公式、V3 原式与 LaTeX。</li>
+      <li>左侧点算法：右侧展开该算法的公式与字母。</li>
+      <li>点击字母：展开/收起它的定义式；没有定义式的字母是基础量。</li>
+      <li>点击公式右上角 ⤢：放大公式、看说明与 LaTeX。</li>
       <li>点击变量右下角的算法编号：跳到该算法的图。</li>
-      <li>拖动画布、滚轮缩放；「适应」显示整张依赖树，「收起阅读」回到公式+字母的可读层。</li>
-      <li>「展开到基础量」：一次展开当前算法的所有分支。</li>
-      <li>上方标签页：<strong>V3/V4 校核对照</strong>（逐公式对照）、<strong>数值验算</strong>（实算记录）、<strong>需求与风险</strong>（条款与待确认项）。</li>
+      <li>拖动画布、滚轮缩放；「适应」看全树，「收起阅读」回到公式+字母层，「展开到基础量」一次展开所有分支。</li>
+      <li>上方标签页：<strong>数值验算</strong>（实算记录）、<strong>需求与风险</strong>（规格书条款与落地风险）。</li>
     </ul>
     <h4>数据来源</h4>
     <ul>
-      <li>V3 原式与变量表：<code>已有资料备份/规格书算法_v3_第二页_思维导图.html</code>（75 算法 / 188 符号 / 20 局部公式）。</li>
-      <li>V4 修正口径：<code>docs/01-算法修正规范V4.md</code>。</li>
-      <li>需求条款：<code>已有资料备份/专家系统订货技术规格书_副本.pdf</code>（48 页，已抽取全文比对）。</li>
-      <li>待确认项：<code>docs/03-需求覆盖与待确认项.md</code>。</li>
+      <li>公式与变量：V4 修正版数据（75 算法 / 188 符号 / 20 局部公式）。</li>
+      <li>需求条款：专家系统订货技术规格书（2026-07）。</li>
     </ul>`;
 }
 
